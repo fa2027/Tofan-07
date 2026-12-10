@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PotaLive | خرید رسمی سکه - ➤₮ØØ₣₳₦🦅𝟘𝟟࿐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090a0f;
+      --bg-card: #12151f;
+      --bg-card-hover: #181c29;
+      --gold: #facc15;
+      --gold-dark: #ca8a04;
+      --gold-glow: rgba(250, 204, 21, 0.25);
+      --red-accent: #ef4444;
+      --whatsapp: #22c55e;
+      --whatsapp-dark: #16a34a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(250, 204, 21, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(250, 204, 21, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(239, 68, 68, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(250, 204, 21, 0.05) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Live Clocks Bar */
+    .clocks-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .clock-card {
+      background: linear-gradient(145deg, #131722, #0d1018);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease;
+    }
+
+    .clock-card:hover {
+      border-color: var(--border-gold);
+    }
+
+    .clock-country {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .clock-time {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+      direction: ltr;
+      letter-spacing: 0.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero & Admin Header */
+    .hero-card {
+      background: linear-gradient(160deg, #151926 0%, #0e111a 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(250, 204, 21, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .app-logo-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      padding: 3px;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.3);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .app-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .app-logo-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #facc15, #eab308);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .app-logo-fallback span.letter-p {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .app-logo-fallback span.wave-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ef4444;
+      border: 2px solid #fff;
+    }
+
+    .app-title h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    .app-title h1 span {
+      color: var(--gold);
+    }
+
+    .app-title p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Super Admin Profile Card */
+    .admin-profile {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      border-radius: 18px;
+      flex: 1;
+      min-width: 280px;
+      max-width: 440px;
+    }
+
+    .admin-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1e2433;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.25);
+    }
+
+    .admin-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .admin-avatar-fallback {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .admin-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .super-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.2), rgba(239, 68, 68, 0.2));
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      user-select: none;
+      cursor: default;
+    }
+
+    .admin-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-id-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .copy-mini-btn {
+      background: rgba(250, 204, 21, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .copy-mini-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .hero-actions {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .currency-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .curr-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .wa-direct-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--whatsapp), var(--whatsapp-dark));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 9px 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(34, 197, 94, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .wa-direct-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.4);
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: var(--gold);
+      border-radius: 4px;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Payment Cards Section (3 Regions) */
+    .bank-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .bank-card {
+      background: linear-gradient(155deg, #151924, #0e1118);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .bank-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .bank-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .bank-region {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bank-holder {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .bank-number-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(250, 204, 21, 0.35);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bank-number {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+      direction: ltr;
+      word-break: break-all;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Coins Grid - Strictly 2 cards per row on mobile/desktop or clean horizontal 2-row flow */
+    .coins-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .coins-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .coin-card {
+      background: linear-gradient(160deg, #141824, #0e1119);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .coin-card:hover {
+      border-color: rgba(250, 204, 21, 0.5);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .coin-card.active {
+      border: 2px solid var(--gold);
+      background: linear-gradient(160deg, rgba(250, 204, 21, 0.14), #131722);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.2);
+    }
+
+    .coin-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 65%, #a16207);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #422006;
+      box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35);
+    }
+
+    .coin-amount {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #fff;
+      direction: ltr;
+      letter-spacing: 0.3px;
+    }
+
+    .coin-label {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .select-hint {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .coin-card.active .select-hint {
+      background: var(--gold);
+      color: #000;
+      font-weight: 800;
+    }
+
+    /* Inline Order Drawer / Panel */
+    .order-panel {
+      display: none;
+      margin-top: 20px;
+      background: linear-gradient(165deg, #161b29, #0f131d);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      animation: fadeSlideDown 0.25s ease;
+    }
+
+    .order-panel.open {
+      display: block;
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .order-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .selected-package-badge {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .close-order-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .bank-cards-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .clocks-bar {
+        gap: 6px;
+      }
+      .clock-time {
+        font-size: 0.92rem;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .form-control {
+      background: #090b10;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+
+    .receipt-box {
+      background: rgba(250, 204, 21, 0.06);
+      border: 1px dashed rgba(250, 204, 21, 0.4);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+      color: #fde68a;
+    }
+
+    .receipt-upload-row {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .receipt-preview {
+      max-height: 90px;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      display: none;
+    }
+
+    .submit-wa-btn {
+      width: 100%;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .submit-wa-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Hidden Admin Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #131722;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-header h3 {
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .btn-save {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Online Clocks for 3 Regions -->
+    <div class="clocks-bar">
+      <div class="clock-card">
+        <div class="clock-country">🇦🇫 افغانستان</div>
+        <div class="clock-time" id="clock-af">--:--:--</div>
+      </div>
+      <div class="clock-card">
+        <div class="clock-country">🇹🇷 ترکیه</div>
+        <div class="clock-time" id="clock-tr">--:--:--</div>
+      </div>
+      <div class="clock-card">
+        <div class="clock-country">🇪🇺 اروپا</div>
+        <div class="clock-time" id="clock-eu">--:--:--</div>
+      </div>
+    </div>
+
+    <!-- Hero & Super Admin Card -->
+    <header class="hero-card">
+      <div class="hero-top">
+        <div class="app-brand">
+          <div class="app-logo-wrap" id="appLogoContainer">
+            <div class="app-logo-fallback">
+              <span class="letter-p">P</span>
+              <span class="wave-dot"></span>
+            </div>
+          </div>
+          <div class="app-title">
+            <h1>فروشگاه رسمی سکه <span>PotaLive</span></h1>
+            <p>شارژ آنی، مطمئن و مستقیم سکه با ارسال رسید در واتس‌اپ</p>
+          </div>
+        </div>
+
+        <div class="admin-profile">
+          <div class="admin-avatar" id="adminAvatarContainer">
+            <span class="admin-avatar-fallback">🦅</span>
+          </div>
+          <div class="admin-details">
+            <!-- Secret trigger: 5 rapid clicks opens admin login -->
+            <div class="super-badge" id="secretTrigger">SUPER ADMIN ★</div>
+            <div class="admin-name" id="displayAdminName">➤₮ØØ₣₳₦🦅𝟘𝟟࿐</div>
+            <div class="admin-id-row">
+              <span>آیدی اکانت: <strong style="color:#fff" id="displayAdminId">10093</strong></span>
+              <button type="button" class="copy-mini-btn" onclick="copyText('10093', 'آیدی سوپر ادمین کپی شد')">کپی آیدی</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="currency-tags">
+          <span>ارزهای قابل قبول:</span>
+          <span class="curr-pill">🇹🇷 لیر</span>
+          <span class="curr-pill">🇮🇷 تومان</span>
+          <span class="curr-pill">🇦🇫 افغانی</span>
+          <span class="curr-pill">🇪🇺 یورو</span>
+        </div>
+
+        <a id="directWaLink" href="https://wa.me/447822871588" target="_blank" rel="noopener" class="wa-direct-btn">
+          <span>💬 ارتباط مستقیم در واتس‌اپ</span>
+          <span dir="ltr" style="font-size:0.82rem; opacity:0.95">+44 7822 871588</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 3 Payment Card Sections -->
+    <div class="section-header">
+      <h2 class="section-title">شماره کارت‌ها و حساب‌های پرداخت</h2>
+      <span class="section-sub">ابتدا مبلغ را واریز و رسید را ذخیره کنید</span>
+    </div>
+
+    <section class="bank-cards-grid">
+      <!-- Euro Card -->
+      <div class="bank-card">
+        <div class="bank-card-header">
+          <span class="bank-region">🇪🇺 شماره کارت / حساب یورو</span>
+        </div>
+        <div class="bank-holder" id="holder-eu">صاحب حساب: ➤₮ØØ₣₳₦🦅𝟘𝟟࿐</div>
+        <div class="bank-number-box">
+          <span class="bank-number" id="card-eu">DE0

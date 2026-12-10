@@ -125,7 +125,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: 1.1fr 1fr;
       gap: 20px;
       align-items: center;
     }
@@ -139,12 +139,10 @@
     .poster-showcase {
       border-radius: 18px;
       overflow: hidden;
-      border: 2px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 25px rgba(250, 204, 21, 0.22);
-      background: radial-gradient(circle at top, #1f1a0d, #07080c 75%);
-      cursor: pointer;
+      border: 2px solid rgba(250, 204, 21, 0.65);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 28px rgba(250, 204, 21, 0.25);
+      background: #07080c;
       position: relative;
-      min-height: 290px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -152,106 +150,15 @@
 
     .poster-showcase img {
       width: 100%;
-      max-height: 390px;
-      object-fit: cover;
+      height: auto;
+      max-height: 430px;
+      object-fit: contain;
       display: block;
       transition: transform 0.35s ease;
     }
 
     .poster-showcase:hover img {
-      transform: scale(1.03);
-    }
-
-    /* Built-in VIP Poster Design (Displayed automatically if poster.jpg is not uploaded yet) */
-    .vip-poster-art {
-      width: 100%;
-      padding: 24px 16px;
-      text-align: center;
-      background:
-        radial-gradient(circle at 50% 25%, rgba(250, 204, 21, 0.24), transparent 60%),
-        linear-gradient(180deg, #13110c 0%, #090a0f 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .vip-poster-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 6px;
-    }
-
-    .vip-slogan {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #fde047;
-      font-style: italic;
-      text-align: left;
-      line-height: 1.3;
-    }
-
-    .vip-mini-app {
-      background: linear-gradient(135deg, #facc15, #eab308);
-      color: #fff;
-      font-weight: 900;
-      font-size: 0.85rem;
-      padding: 6px 12px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.35);
-    }
-
-    .vip-crown {
-      font-size: 2.6rem;
-      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.65));
-      margin-top: 4px;
-    }
-
-    .vip-title-plate {
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.12), rgba(250, 204, 21, 0.28), rgba(250, 204, 21, 0.12));
-      border: 1.5px solid var(--gold);
-      border-radius: 12px;
-      padding: 8px 18px;
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #fef08a;
-      direction: ltr;
-      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.55);
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
-    }
-
-    .vip-role-plate {
-      background: rgba(0, 0, 0, 0.65);
-      border: 1px solid rgba(250, 204, 21, 0.5);
-      padding: 4px 18px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: 1px;
-    }
-
-    .vip-id-plate {
-      background: rgba(250, 204, 21, 0.15);
-      border: 1px solid var(--gold);
-      padding: 4px 16px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 900;
-      color: var(--gold);
-      direction: ltr;
-    }
-
-    .vip-lang-plate {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #fde68a;
-      border-top: 1px solid rgba(250, 204, 21, 0.3);
-      padding-top: 6px;
-      width: 85%;
+      transform: scale(1.02);
     }
 
     .app-brand {
@@ -825,7 +732,7 @@
       </div>
     </div>
 
-    <!-- Hero Section with Poster + Super Admin Info -->
+    <!-- Hero Section with Official Poster + Super Admin Info -->
     <header class="hero-card">
       <div class="hero-grid">
         <div>
@@ -857,9 +764,14 @@
           </a>
         </div>
 
-        <!-- Poster Showcase: Loads poster.jpg if placed next to index.html, otherwise renders clean VIP banner -->
-        <div class="poster-showcase click-fx" id="posterContainer" onclick="showToast('پوستر رسمی سوپر ادمین PotaLive')">
-          <img id="posterImg" src="poster.jpg" alt="PotaLive Super Admin Poster" onerror="renderFallbackPoster()">
+        <!-- Official Poster Frame -->
+        <div class="poster-showcase click-fx" id="posterContainer">
+          <img
+            id="posterImg"
+            src="GEM_PHOTO_FBD011C6-7A94-4AD7-BAE0-180BE833BDD8_L0_001_recent_photo_BC6862B5-8B64-4888-BDAD-EABE11DEF260.jpg"
+            alt="PotaLive Super Admin Official Poster"
+            onerror="handlePosterFallback(this)"
+          />
         </div>
       </div>
     </header>
@@ -974,7 +886,7 @@
             <input type="text" id="editWaNumber" class="form-control" />
           </div>
           <div class="form-group full">
-            <label>انتخاب عکس پوستر از گالری</label>
+            <label>انتخاب عکس پوستر رسمی از گالری</label>
             <input type="file" accept="image/*" onchange="handlePosterUpload(event)" />
           </div>
         </div>
@@ -1006,26 +918,52 @@
       posterData: ""
     };
 
-    let cfg = JSON.parse(localStorage.getItem("potalive_cfg_v4")) || { ...DEFAULT_CFG };
+    let cfg = JSON.parse(localStorage.getItem("potalive_cfg_v5")) || { ...DEFAULT_CFG };
     let selectedCoinObj = COIN_TIERS[0];
     let selectedCurrency = "افغانی (AFN)";
 
-    // Fallback VIP Poster Art if poster.jpg is not yet placed in repository
-    function renderFallbackPoster() {
-      const container = document.getElementById("posterContainer");
-      container.innerHTML = `
-        <div class="vip-poster-art">
-          <div class="vip-poster-top">
-            <div class="vip-slogan">Connect<br>Share<br>Enjoy</div>
-            <div class="vip-mini-app">Potalive</div>
-          </div>
-          <div class="vip-crown">👑</div>
-          <div class="vip-title-plate">➤ TØØFAN 🦅 07 ࿐</div>
-          <div class="vip-role-plate">★ SUPER ADMIN ★</div>
-          <div class="vip-id-plate">👤 ID: ${cfg.adminId}</div>
-          <div class="vip-lang-plate">Persian Language Section</div>
-        </div>
-      `;
+    // Smart image fallback chain: uploaded filename -> poster.jpg -> SVG poster
+    function handlePosterFallback(imgEl) {
+      if (!imgEl.dataset.triedPosterJpg) {
+        imgEl.dataset.triedPosterJpg = "true";
+        imgEl.src = "poster.jpg";
+        return;
+      }
+      imgEl.onerror = null;
+      imgEl.src =
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 880">
+            <defs>
+              <radialGradient id="g" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#3b2f0b"/>
+                <stop offset="65%" stop-color="#0d0f16"/>
+                <stop offset="100%" stop-color="#050609"/>
+              </radialGradient>
+              <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ca8a04"/>
+                <stop offset="50%" stop-color="#fef08a"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="880" fill="url(#g)"/>
+            <rect x="18" y="18" width="764" height="844" rx="28" fill="none" stroke="url(#gold)" stroke-width="4"/>
+            <text x="55" y="120" fill="#fde047" font-family="sans-serif" font-size="34" font-weight="bold" font-style="italic">Connect</text>
+            <text x="55" y="162" fill="#fde047" font-family="sans-serif" font-size="34" font-weight="bold" font-style="italic">Share</text>
+            <text x="55" y="204" fill="#fde047" font-family="sans-serif" font-size="34" font-weight="bold" font-style="italic">Enjoy</text>
+            <rect x="615" y="55" width="125" height="125" rx="28" fill="#facc15"/>
+            <text x="677" y="142" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="88" font-weight="900">P</text>
+            <text x="677" y="220" text-anchor="middle" fill="#fde047" font-family="sans-serif" font-size="32" font-weight="bold">Potalive</text>
+            <text x="400" y="420" text-anchor="middle" fill="#facc15" font-family="sans-serif" font-size="96">👑</text>
+            <rect x="75" y="455" width="650" height="96" rx="18" fill="#11131a" stroke="url(#gold)" stroke-width="4"/>
+            <text x="400" y="520" text-anchor="middle" fill="url(#gold)" font-family="sans-serif" font-size="52" font-weight="900">➤ TØØFAN 🦅 07 ࿐</text>
+            <rect x="175" y="575" width="450" height="64" rx="14" fill="#161922" stroke="#facc15" stroke-width="2.5"/>
+            <text x="400" y="618" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="900">★ SUPER ADMIN ★</text>
+            <rect x="215" y="660" width="370" height="64" rx="14" fill="#1f1b0e" stroke="#facc15" stroke-width="2.5"/>
+            <text x="400" y="703" text-anchor="middle" fill="#facc15" font-family="sans-serif" font-size="36" font-weight="900">👤 ID: 10093</text>
+            <text x="400" y="795" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="32" font-weight="bold">Persian Language Section</text>
+          </svg>
+        `);
     }
 
     // Click Ripple Effect
@@ -1124,7 +1062,6 @@
       document.getElementById("summaryCurrency").textContent = selectedCurrency;
     }
 
-    // Submit Order & Request Card Number via WhatsApp
     function submitOrderToWhatsApp(e) {
       e.preventDefault();
       const userId = document.getElementById("userPotaId").value.trim();
@@ -1151,8 +1088,7 @@
       const cleanWa = cfg.waNumber.replace(/[^0-9]/g, "");
       document.getElementById("directWaLink").href = `https://wa.me/${cleanWa}`;
       if (cfg.posterData) {
-        document.getElementById("posterContainer").innerHTML =
-          `<img id="posterImg" src="${cfg.posterData}" alt="PotaLive Super Admin Poster">`;
+        document.getElementById("posterImg").src = cfg.posterData;
       }
     }
 
@@ -1227,7 +1163,7 @@
       cfg.adminId = document.getElementById("editAdminId").value.trim() || cfg.adminId;
       cfg.waNumber = document.getElementById("editWaNumber").value.trim() || cfg.waNumber;
 
-      localStorage.setItem("potalive_cfg_v4", JSON.stringify(cfg));
+      localStorage.setItem("potalive_cfg_v5", JSON.stringify(cfg));
       applyConfig();
       closeAdminModal();
       showToast("تنظیمات ذخیره شد ✓");

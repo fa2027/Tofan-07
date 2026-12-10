@@ -15,6 +15,7 @@
       --gold: #facc15;
       --gold-amber: #f59e0b;
       --red-accent: #ef4444;
+      --live-accent: #f97316;
       --whatsapp: #22c55e;
       --whatsapp-dark: #15803d;
       --text-main: #f8fafc;
@@ -277,6 +278,33 @@
       background: var(--gold);
       color: #000;
       box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+    }
+
+    .action-links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .live-room-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px 16px;
+      border-radius: 13px;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.32);
+    }
+
+    .live-room-btn:hover {
+      box-shadow: 0 8px 26px rgba(249, 115, 22, 0.52);
+      transform: translateY(-2px);
     }
 
     .wa-direct-btn {
@@ -758,10 +786,16 @@
             </div>
           </div>
 
-          <a id="directWaLink" href="https://wa.me/447822871588" target="_blank" rel="noopener" class="wa-direct-btn click-fx">
-            <span>💬 ارتباط مستقیم با سوپر ادمین در واتس‌اپ</span>
-            <span dir="ltr" style="font-size:0.84rem;">+44 7822 871588</span>
-          </a>
+          <div class="action-links-stack">
+            <a id="liveRoomLink" href="https://potaliveapp100.com/share_room/index.php?rid=1091280&uid=1975535&app=PotaLive&channel=ch_copy_link" target="_blank" rel="noopener" class="live-room-btn click-fx">
+              <span>🎙️ ورود مستقیم به لایف / گروه سوپر ادمین</span>
+            </a>
+
+            <a id="directWaLink" href="https://wa.me/447822871588" target="_blank" rel="noopener" class="wa-direct-btn click-fx">
+              <span>💬 ارتباط مستقیم با سوپر ادمین در واتس‌اپ</span>
+              <span dir="ltr" style="font-size:0.84rem;">+44 7822 871588</span>
+            </a>
+          </div>
         </div>
 
         <!-- Official Poster Frame -->
@@ -886,6 +920,10 @@
             <input type="text" id="editWaNumber" class="form-control" />
           </div>
           <div class="form-group full">
+            <label>لینک لایف / گروه سوپر ادمین</label>
+            <input type="text" id="editLiveRoomUrl" class="form-control" dir="ltr" />
+          </div>
+          <div class="form-group full">
             <label>انتخاب عکس پوستر رسمی از گالری</label>
             <input type="file" accept="image/*" onchange="handlePosterUpload(event)" />
           </div>
@@ -915,14 +953,14 @@
       adminName: "➤₮ØØ₣₳₦🦅𝟘𝟟࿐",
       adminId: "10093",
       waNumber: "447822871588",
+      liveRoomUrl: "https://potaliveapp100.com/share_room/index.php?rid=1091280&uid=1975535&app=PotaLive&channel=ch_copy_link",
       posterData: ""
     };
 
-    let cfg = JSON.parse(localStorage.getItem("potalive_cfg_v5")) || { ...DEFAULT_CFG };
+    let cfg = JSON.parse(localStorage.getItem("potalive_cfg_v6")) || { ...DEFAULT_CFG };
     let selectedCoinObj = COIN_TIERS[0];
     let selectedCurrency = "افغانی (AFN)";
 
-    // Smart image fallback chain: uploaded filename -> poster.jpg -> SVG poster
     function handlePosterFallback(imgEl) {
       if (!imgEl.dataset.triedPosterJpg) {
         imgEl.dataset.triedPosterJpg = "true";
@@ -966,7 +1004,6 @@
         `);
     }
 
-    // Click Ripple Effect
     document.addEventListener("pointerdown", (e) => {
       const target = e.target.closest(".click-fx");
       if (!target) return;
@@ -981,7 +1018,6 @@
       setTimeout(() => ripple.remove(), 600);
     });
 
-    // Live Clocks: Afghanistan, Turkey, Europe
     function updateClocks() {
       const now = new Date();
       const opts = { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
@@ -994,7 +1030,6 @@
     setInterval(updateClocks, 1000);
     updateClocks();
 
-    // Online Exchange Rates (1 USD to AFN, TRY, IRT, EUR)
     async function fetchOnlineRates() {
       const statusEl = document.getElementById("ratesStatus");
       try {
@@ -1024,7 +1059,6 @@
     fetchOnlineRates();
     setInterval(fetchOnlineRates, 300000);
 
-    // Render Coin Cards (100K to 1,000,000)
     function renderCoins() {
       const grid = document.getElementById("coinsGrid");
       grid.innerHTML = "";
@@ -1085,6 +1119,7 @@
     function applyConfig() {
       document.getElementById("displayAdminName").textContent = cfg.adminName;
       document.getElementById("displayAdminId").textContent = cfg.adminId;
+      document.getElementById("liveRoomLink").href = cfg.liveRoomUrl || DEFAULT_CFG.liveRoomUrl;
       const cleanWa = cfg.waNumber.replace(/[^0-9]/g, "");
       document.getElementById("directWaLink").href = `https://wa.me/${cleanWa}`;
       if (cfg.posterData) {
@@ -1103,7 +1138,6 @@
       setTimeout(() => t.classList.remove("show"), 2400);
     }
 
-    // Hidden Admin Access (5 clicks on SUPER ADMIN badge or Ctrl+Shift+A)
     let taps = 0;
     let tapTimer = null;
     document.getElementById("secretTrigger").addEventListener("click", () => {
@@ -1143,6 +1177,7 @@
         document.getElementById("editAdminName").value = cfg.adminName;
         document.getElementById("editAdminId").value = cfg.adminId;
         document.getElementById("editWaNumber").value = cfg.waNumber;
+        document.getElementById("editLiveRoomUrl").value = cfg.liveRoomUrl;
       } else {
         showToast("رمز عبور اشتباه است");
       }
@@ -1162,8 +1197,9 @@
       cfg.adminName = document.getElementById("editAdminName").value.trim() || cfg.adminName;
       cfg.adminId = document.getElementById("editAdminId").value.trim() || cfg.adminId;
       cfg.waNumber = document.getElementById("editWaNumber").value.trim() || cfg.waNumber;
+      cfg.liveRoomUrl = document.getElementById("editLiveRoomUrl").value.trim() || cfg.liveRoomUrl;
 
-      localStorage.setItem("potalive_cfg_v5", JSON.stringify(cfg));
+      localStorage.setItem("potalive_cfg_v6", JSON.stringify(cfg));
       applyConfig();
       closeAdminModal();
       showToast("تنظیمات ذخیره شد ✓");

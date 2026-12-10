@@ -49,7 +49,7 @@
       padding: 16px;
     }
 
-    /* Click Effect Class */
+    /* Click Ripple & Tactile FX */
     .click-fx {
       position: relative;
       overflow: hidden;
@@ -125,7 +125,7 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: 1.15fr 1fr;
       gap: 20px;
       align-items: center;
     }
@@ -139,15 +139,20 @@
     .poster-showcase {
       border-radius: 18px;
       overflow: hidden;
-      border: 1.5px solid rgba(250, 204, 21, 0.45);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 22px rgba(250, 204, 21, 0.18);
-      background: #090b10;
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 25px rgba(250, 204, 21, 0.22);
+      background: radial-gradient(circle at top, #1f1a0d, #07080c 75%);
       cursor: pointer;
+      position: relative;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .poster-showcase img {
       width: 100%;
-      max-height: 360px;
+      max-height: 390px;
       object-fit: cover;
       display: block;
       transition: transform 0.35s ease;
@@ -155,6 +160,98 @@
 
     .poster-showcase:hover img {
       transform: scale(1.03);
+    }
+
+    /* Built-in VIP Poster Design (Displayed automatically if poster.jpg is not uploaded yet) */
+    .vip-poster-art {
+      width: 100%;
+      padding: 24px 16px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(250, 204, 21, 0.24), transparent 60%),
+        linear-gradient(180deg, #13110c 0%, #090a0f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .vip-poster-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 6px;
+    }
+
+    .vip-slogan {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fde047;
+      font-style: italic;
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    .vip-mini-app {
+      background: linear-gradient(135deg, #facc15, #eab308);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.35);
+    }
+
+    .vip-crown {
+      font-size: 2.6rem;
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.65));
+      margin-top: 4px;
+    }
+
+    .vip-title-plate {
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.12), rgba(250, 204, 21, 0.28), rgba(250, 204, 21, 0.12));
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 8px 18px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fef08a;
+      direction: ltr;
+      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.2);
+    }
+
+    .vip-role-plate {
+      background: rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      padding: 4px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .vip-id-plate {
+      background: rgba(250, 204, 21, 0.15);
+      border: 1px solid var(--gold);
+      padding: 4px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--gold);
+      direction: ltr;
+    }
+
+    .vip-lang-plate {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fde68a;
+      border-top: 1px solid rgba(250, 204, 21, 0.3);
+      padding-top: 6px;
+      width: 85%;
     }
 
     .app-brand {
@@ -464,7 +561,6 @@
 
     @media (max-width: 640px) {
       .form-grid,
-      .bank-cards-grid,
       .rates-grid {
         grid-template-columns: 1fr;
       }
@@ -515,9 +611,19 @@
       font-size: 0.88rem;
     }
 
+    .wa-info-note {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #fde68a;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px dashed rgba(34, 197, 94, 0.4);
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
     .submit-wa-btn {
       width: 100%;
-      margin-top: 16px;
+      margin-top: 14px;
       background: linear-gradient(135deg, #22c55e, #15803d);
       color: #fff;
       border: none;
@@ -536,57 +642,6 @@
     .submit-wa-btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 28px rgba(34, 197, 94, 0.5);
-    }
-
-    /* Bank Cards (3 Regions) */
-    .bank-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .bank-card {
-      background: linear-gradient(155deg, #151924, #0d1018);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 15px;
-    }
-
-    .bank-card:hover {
-      border-color: var(--border-gold);
-      transform: translateY(-2px);
-    }
-
-    .bank-region {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 6px;
-    }
-
-    .bank-holder {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .bank-number-box {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px dashed rgba(250, 204, 21, 0.35);
-      border-radius: 10px;
-      padding: 9px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .bank-number {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #fff;
-      direction: ltr;
-      word-break: break-all;
     }
 
     /* Bottom Online Currency Rates (1 USD to AFN, TRY, IRT, EUR) */
@@ -712,7 +767,7 @@
       border: 1px solid var(--gold);
       border-radius: 20px;
       width: 100%;
-      max-width: 540px;
+      max-width: 500px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 22px;
@@ -770,7 +825,7 @@
       </div>
     </div>
 
-    <!-- Hero Section with Uploaded Poster + Super Admin Info -->
+    <!-- Hero Section with Poster + Super Admin Info -->
     <header class="hero-card">
       <div class="hero-grid">
         <div>
@@ -783,7 +838,7 @@
             </div>
             <div class="app-title">
               <h1>فروشگاه رسمی سکه <span>PotaLive</span></h1>
-              <p>انتخاب مقدار سکه و ارز دلخواه • ثبت سفارش مستقیم واتس‌اپ</p>
+              <p>انتخاب مقدار سکه و ارز • دریافت شماره کارت و قیمت در واتس‌اپ</p>
             </div>
           </div>
 
@@ -802,9 +857,9 @@
           </a>
         </div>
 
-        <!-- Uploaded Poster Image -->
-        <div class="poster-showcase click-fx" onclick="showToast('پوستر رسمی سوپر ادمین PotaLive')">
-          <img id="posterImg" src="GEM_PHOTO_FBD011C6-7A94-4AD7-BAE0-180BE833BDD8_L0_001_recent_photo_94C80067-D22A-407F-A44D-5D9BB9FF8CB3.jpg" alt="PotaLive Super Admin Poster">
+        <!-- Poster Showcase: Loads poster.jpg if placed next to index.html, otherwise renders clean VIP banner -->
+        <div class="poster-showcase click-fx" id="posterContainer" onclick="showToast('پوستر رسمی سوپر ادمین PotaLive')">
+          <img id="posterImg" src="poster.jpg" alt="PotaLive Super Admin Poster" onerror="renderFallbackPoster()">
         </div>
       </div>
     </header>
@@ -817,13 +872,13 @@
 
     <section class="coins-grid" id="coinsGrid"></section>
 
-    <!-- Currency Selection + User ID + WhatsApp Order Box -->
+    <!-- Currency Selection + User ID + WhatsApp Request Box -->
     <section class="order-box" id="orderBox">
       <div class="section-title" style="margin-bottom:6px; font-size:1.02rem;">
-        انتخاب ارز پرداختی و ارسال سفارش در واتس‌اپ
+        انتخاب ارز پرداختی و درخواست شماره کارت در واتس‌اپ
       </div>
       <div class="section-sub" style="margin-bottom:8px;">
-        پول مورد نظر را انتخاب کنید، آیدی اکانت خود را بنویسید و در واتس‌اپ طبق قیمت اعلام‌شده واریز کنید تا سکه شارژ شود.
+        ارز مورد نظر خود را انتخاب کنید و آیدی اکانتتان را بنویسید تا در واتس‌اپ قیمت و شماره کارت برای شما ارسال شود.
       </div>
 
       <div class="currency-selector-group" id="currencyButtons">
@@ -846,45 +901,14 @@
           <div>ارز انتخابی: <strong style="color:#4ade80" id="summaryCurrency">افغانی (AFN)</strong></div>
         </div>
 
+        <div class="wa-info-note">
+          💳 شماره کارت و مبلغ دقیق پس از ارسال درخواست، مستقیماً در واتس‌اپ توسط سوپر ادمین برای شما فرستاده می‌شود.
+        </div>
+
         <button type="submit" class="submit-wa-btn click-fx">
-          <span>📲 ارسال سفارش به واتس‌اپ و دریافت قیمت واریز</span>
+          <span>📲 درخواست قیمت و شماره کارت در واتس‌اپ</span>
         </button>
       </form>
-    </section>
-
-    <!-- 3 Payment Card Sections -->
-    <div class="section-header">
-      <h2 class="section-title">شماره کارت‌ها و حساب‌های واریز</h2>
-      <span class="section-sub">یورو • ترکیه • ایران</span>
-    </div>
-
-    <section class="bank-cards-grid">
-      <div class="bank-card click-fx">
-        <div class="bank-region">🇪🇺 شماره کارت / حساب یورو</div>
-        <div class="bank-holder" id="holder-eu">صاحب حساب: ➤₮ØØ₣₳₦🦅𝟘𝟟࿐</div>
-        <div class="bank-number-box">
-          <span class="bank-number" id="card-eu">DE00 0000 0000 0000 0000 00</span>
-          <button type="button" class="copy-mini-btn click-fx" onclick="copyElementText('card-eu', 'شماره حساب یورو کپی شد')">کپی</button>
-        </div>
-      </div>
-
-      <div class="bank-card click-fx">
-        <div class="bank-region">🇹🇷 شماره کارت ترکیه (TR)</div>
-        <div class="bank-holder" id="holder-tr">صاحب حساب: ➤₮ØØ₣₳₦🦅𝟘𝟟࿐</div>
-        <div class="bank-number-box">
-          <span class="bank-number" id="card-tr">TR00 0000 0000 0000 0000 0000 00</span>
-          <button type="button" class="copy-mini-btn click-fx" onclick="copyElementText('card-tr', 'شماره کارت ترکیه کپی شد')">کپی</button>
-        </div>
-      </div>
-
-      <div class="bank-card click-fx">
-        <div class="bank-region">🇮🇷 شماره کارت ایران</div>
-        <div class="bank-holder" id="holder-ir">صاحب حساب: ➤₮ØØ₣₳₦🦅𝟘𝟟࿐</div>
-        <div class="bank-number-box">
-          <span class="bank-number" id="card-ir">6037-0000-0000-0000</span>
-          <button type="button" class="copy-mini-btn click-fx" onclick="copyElementText('card-ir', 'شماره کارت ایران کپی شد')">کپی</button>
-        </div>
-      </div>
     </section>
 
     <!-- Bottom Online Currency Rates (1 USD to AFN, TRY, IRT, EUR) -->
@@ -950,19 +974,7 @@
             <input type="text" id="editWaNumber" class="form-control" />
           </div>
           <div class="form-group full">
-            <label>🇪🇺 شماره کارت / حساب یورو</label>
-            <input type="text" id="editCardEu" class="form-control" dir="ltr" />
-          </div>
-          <div class="form-group full">
-            <label>🇹🇷 شماره کارت ترکیه</label>
-            <input type="text" id="editCardTr" class="form-control" dir="ltr" />
-          </div>
-          <div class="form-group full">
-            <label>🇮🇷 شماره کارت ایران</label>
-            <input type="text" id="editCardIr" class="form-control" dir="ltr" />
-          </div>
-          <div class="form-group full">
-            <label>تغییر عکس پوستر</label>
+            <label>انتخاب عکس پوستر از گالری</label>
             <input type="file" accept="image/*" onchange="handlePosterUpload(event)" />
           </div>
         </div>
@@ -974,7 +986,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Coin amounts starting from 100K (100,000) up to 1,000,000
     const COIN_TIERS = [
       { value: 100000, tag: "100K" },
       { value: 150000, tag: "150K" },
@@ -992,17 +1003,32 @@
       adminName: "➤₮ØØ₣₳₦🦅𝟘𝟟࿐",
       adminId: "10093",
       waNumber: "447822871588",
-      cardEu: "DE00 0000 0000 0000 0000 00",
-      cardTr: "TR00 0000 0000 0000 0000 0000 00",
-      cardIr: "6037-0000-0000-0000",
       posterData: ""
     };
 
-    let cfg = JSON.parse(localStorage.getItem("potalive_cfg_v3")) || { ...DEFAULT_CFG };
+    let cfg = JSON.parse(localStorage.getItem("potalive_cfg_v4")) || { ...DEFAULT_CFG };
     let selectedCoinObj = COIN_TIERS[0];
     let selectedCurrency = "افغانی (AFN)";
 
-    // Click Ripple Effect on .click-fx elements
+    // Fallback VIP Poster Art if poster.jpg is not yet placed in repository
+    function renderFallbackPoster() {
+      const container = document.getElementById("posterContainer");
+      container.innerHTML = `
+        <div class="vip-poster-art">
+          <div class="vip-poster-top">
+            <div class="vip-slogan">Connect<br>Share<br>Enjoy</div>
+            <div class="vip-mini-app">Potalive</div>
+          </div>
+          <div class="vip-crown">👑</div>
+          <div class="vip-title-plate">➤ TØØFAN 🦅 07 ࿐</div>
+          <div class="vip-role-plate">★ SUPER ADMIN ★</div>
+          <div class="vip-id-plate">👤 ID: ${cfg.adminId}</div>
+          <div class="vip-lang-plate">Persian Language Section</div>
+        </div>
+      `;
+    }
+
+    // Click Ripple Effect
     document.addEventListener("pointerdown", (e) => {
       const target = e.target.closest(".click-fx");
       if (!target) return;
@@ -1041,7 +1067,6 @@
           const tr = data.rates.TRY;
           const eur = data.rates.EUR;
           const irr = data.rates.IRR;
-          // 1 Toman = 10 Rials
           const irt = irr ? Math.round(irr / 10) : null;
 
           document.getElementById("rate-afn").textContent = afn ? `${afn.toFixed(2)} AFN` : "--";
@@ -1085,7 +1110,6 @@
       });
     }
 
-    // Select Currency & Allow Re-selection Anytime
     function selectCurrency(currName, btnEl) {
       selectedCurrency = currName;
       document.querySelectorAll(".curr-option-btn").forEach((b) => b.classList.remove("active"));
@@ -1100,7 +1124,7 @@
       document.getElementById("summaryCurrency").textContent = selectedCurrency;
     }
 
-    // Submit Order to WhatsApp
+    // Submit Order & Request Card Number via WhatsApp
     function submitOrderToWhatsApp(e) {
       e.preventDefault();
       const userId = document.getElementById("userPotaId").value.trim();
@@ -1115,35 +1139,25 @@
         `🪙 مقدار سکه: *${selectedCoinObj.value.toLocaleString("en-US")} (${selectedCoinObj.tag})*\n` +
         `💱 ارز پرداختی: *${selectedCurrency}*\n` +
         `🆔 آیدی اکانت من: *${userId}*\n\n` +
-        `لطفاً قیمت را بفرمایید تا مبلغ را واریز کنم و سکه شارژ شود.`;
+        `لطفاً قیمت و شماره کارت / حساب را بفرمایید تا مبلغ را واریز کنم و سکه شارژ شود.`;
 
       const cleanWa = cfg.waNumber.replace(/[^0-9]/g, "");
       window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    // Apply Config
     function applyConfig() {
       document.getElementById("displayAdminName").textContent = cfg.adminName;
       document.getElementById("displayAdminId").textContent = cfg.adminId;
-      document.getElementById("holder-eu").textContent = `صاحب حساب: ${cfg.adminName}`;
-      document.getElementById("holder-tr").textContent = `صاحب حساب: ${cfg.adminName}`;
-      document.getElementById("holder-ir").textContent = `صاحب حساب: ${cfg.adminName}`;
-      document.getElementById("card-eu").textContent = cfg.cardEu;
-      document.getElementById("card-tr").textContent = cfg.cardTr;
-      document.getElementById("card-ir").textContent = cfg.cardIr;
       const cleanWa = cfg.waNumber.replace(/[^0-9]/g, "");
       document.getElementById("directWaLink").href = `https://wa.me/${cleanWa}`;
       if (cfg.posterData) {
-        document.getElementById("posterImg").src = cfg.posterData;
+        document.getElementById("posterContainer").innerHTML =
+          `<img id="posterImg" src="${cfg.posterData}" alt="PotaLive Super Admin Poster">`;
       }
     }
 
     function copyText(text, msg) {
       navigator.clipboard.writeText(text).then(() => showToast(msg));
-    }
-
-    function copyElementText(id, msg) {
-      copyText(document.getElementById(id).textContent.trim(), msg);
     }
 
     function showToast(msg) {
@@ -1193,9 +1207,6 @@
         document.getElementById("editAdminName").value = cfg.adminName;
         document.getElementById("editAdminId").value = cfg.adminId;
         document.getElementById("editWaNumber").value = cfg.waNumber;
-        document.getElementById("editCardEu").value = cfg.cardEu;
-        document.getElementById("editCardTr").value = cfg.cardTr;
-        document.getElementById("editCardIr").value = cfg.cardIr;
       } else {
         showToast("رمز عبور اشتباه است");
       }
@@ -1215,11 +1226,8 @@
       cfg.adminName = document.getElementById("editAdminName").value.trim() || cfg.adminName;
       cfg.adminId = document.getElementById("editAdminId").value.trim() || cfg.adminId;
       cfg.waNumber = document.getElementById("editWaNumber").value.trim() || cfg.waNumber;
-      cfg.cardEu = document.getElementById("editCardEu").value.trim() || cfg.cardEu;
-      cfg.cardTr = document.getElementById("editCardTr").value.trim() || cfg.cardTr;
-      cfg.cardIr = document.getElementById("editCardIr").value.trim() || cfg.cardIr;
 
-      localStorage.setItem("potalive_cfg_v3", JSON.stringify(cfg));
+      localStorage.setItem("potalive_cfg_v4", JSON.stringify(cfg));
       applyConfig();
       closeAdminModal();
       showToast("تنظیمات ذخیره شد ✓");
